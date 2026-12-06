@@ -5,6 +5,4 @@ title: Home
 
 ## About me
 
-[A sentence or two about what you study and what you like working on.] [One more
-sentence about what you are looking for: an internship, a research group, a team
-to build things with.]
+I am a sophomore studying mechanical engineering at Cornell. I enjoy seeing engineering principles come to life in real-world design, and am particularly interested in automotive and aerospace applications. Looking for any hands-on internships or research opportunities where I can explore these interests further.
