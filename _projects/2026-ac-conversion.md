@@ -13,4 +13,4 @@ imagealt: None
 > filler, here to show what a finished page looks like.
 
 
-<img src="/assets/AC-Conversion/AC-Work.png" alt="Work">
+<img src="{{ '/assets/AC-Conversion/AC-Work.png' | relative_url }}" alt="Work">
