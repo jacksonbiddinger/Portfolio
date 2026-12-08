@@ -9,8 +9,6 @@ image: /assets/images/spaceship-design.jpg
 imagealt: None
 ---
 
-> 📄 **Example page.** Replace all of it with your own project. The Latin text below is
-> filler, here to show what a finished page looks like.
-
+Here is my work!
 
 <img src="{{ '/assets/AC-Conversion/AC-Work.png' | relative_url }}" alt="Work">
