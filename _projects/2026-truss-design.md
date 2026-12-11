@@ -48,7 +48,7 @@ Next, calculating member forces using the method of joints and symmetry:
 
 This allows us to calculate the required size of each member, and then select the material and cross-section.
 
-I chose aluminium 6061-T6, because it is about a third of the density of steel and doesn't need painting. Its lower stiffness is fine because the deflection still passes. I used circular hollow sections, since a tube has the same I about every axis, so it buckles the same in every direction.
+I chose aluminium 6061-T6, because it is about a third of the density of steel. Its lower stiffness is fine because the deflection still passes. I used circular hollow sections, since it buckles the same in every direction.
 
 For compression members I rearranged Euler's formula (pinned ends, so K = 1) to get the minimum I. For tension members I sized by yield, and kept L/r ≤ 300 so they aren't floppy:
 
@@ -96,7 +96,7 @@ Finally, we calculate the total structural mass (mass = A × L × ρ) and double
 
 The self-weight is spread out like the design load, so it scales every force by (30 + 1.13)/30 = 1.038. The top chord goes to 11.68 kN, so its FoS = 26.5 / 11.68 = **2.27**, and the deflection becomes 15.3 × 1.038 = **15.9 mm**. Both still pass.
 
-For comparison, here is how the other options I looked at worked out:
+For comparison, here is what the other options I looked at would have worked out:
 
 | Design | Truss mass | Deflection | Min FoS | Result |
 |---|---:|---:|---:|---|
@@ -109,9 +109,9 @@ Going to 3 m deep lowers the chord force to 7.50 kN, but the verticals still car
 
 ## Final Design
 
-A 12 m Pratt deck truss bridge, 2 m deep with six 2 m panels, made from 6061-T6 aluminium tubes (same geometry as my first sketch): CHS 60×2 top chords, CHS 50×2 verticals, and CHS 30×2 bottom chords and diagonals. It weighs 115.6 kg in total, has a minimum FoS of 2.27 and deflects 15.9 mm.
+A 12 m Pratt deck truss bridge, 2 m deep with six 2 m panels, made from 6061-T6 aluminium tubes (same geometry as my initial sketch): CHS 60×2 top chords, CHS 50×2 verticals, and CHS 30×2 bottom chords and diagonals. It weighs ~115.6 kg in total, has a minimum FoS of 2.27 and deflects 15.9 mm.
 
 If I took this further, I would:
 
-1. Try designs factoring in non-uniformly distributed loads. What if people were crowded in the middle, or just on one half?
+1. Try factoring in non-uniformly distributed loads. What if people were crowded in the middle, or just on one half?
 2. Run simulations using SolidWorks and ANSYS, to see how more realistic conditions may produce different results.
