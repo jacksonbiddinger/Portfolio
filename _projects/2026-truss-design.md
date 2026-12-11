@@ -31,4 +31,6 @@ The lightest working option seemed to be a Pratt deck truss, properly bracing th
 
 Another initial design choice was to opt for a height of 2.0 meters (Required 2-3 meters). The simple reason for this was to minimize weight. Generally I adopted a recursive approach, going for the lightest option at every turn, and optimizing/gaining some weight for safety if it didn't meet the standards.  
 
+Here is the first sketch, with joints labeled, for convenience:
+<img src="{{ '/assets/truss-design/sketch-1.jpeg' | relative_url }}" alt="base design">
 
