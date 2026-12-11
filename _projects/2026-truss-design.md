@@ -113,5 +113,5 @@ A 12 m Pratt deck truss bridge, 2 m deep with six 2 m panels, made from 6061-T6 
 
 If I took this further, I would:
 
-1. Make sure the deck is bolted down well enough to brace the top chords, or add X-bracing at deck level.
-2. Add counter-diagonals in the two middle panels. If people crowd onto only one half, the middle diagonals can go into compression, and a CHS 30×2 buckles at only 3.7 kN.
+1. Try designs factoring in non-uniformly distributed loads. What if people were crowded in the middle, or just on one half?
+2. Run simulations using SolidWorks and ANSYS, to see how more realistic conditions may produce different results.
