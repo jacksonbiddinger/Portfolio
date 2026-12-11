@@ -36,4 +36,18 @@ I then made a simple FBD with the distributed load and end reactions (no weight 
 
 <img src="{{ '/assets/truss-design/sketch-2.jpeg' | relative_url }}" alt="sketch 2">
 
+Next, calculating member forces using the method of joints and symmetry:
 
+IMG
+
+This allows us to calculate max allowable stress in each area, and then select the ideal material and cross-section design:
+
+IMG
+
+Then, using Claude AI for the deflection analysis:
+
+IMG
+
+Finally, we calculate the total structural mass and double check deflection:
+
+IMG
