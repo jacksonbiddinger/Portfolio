@@ -5,7 +5,7 @@ description: Simple Truss Design Project
 technologies:
   - Autodesk Fusion
 featured: false   # change to true to always show this project on your home page
-image: /assets/images/radio-machine-cad.jpg
+image: /assets/truss-design-images/truss-image.jpg
 imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
 ---
 
@@ -35,6 +35,8 @@ As seen in the sketch, I initially opted for a height of 2.0 meters (Required 2-
 I then made a simple FBD with the distributed load and end reactions (no weight yet):
 
 <img src="{{ '/assets/truss-design/sketch-2.jpeg' | relative_url }}" alt="sketch 2">
+
+This is statically determinate, which makes it especially easy to work on!
 
 Next, calculating member forces using the method of joints and symmetry:
 
