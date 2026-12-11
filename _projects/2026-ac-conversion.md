@@ -52,17 +52,7 @@ The real compressor is only 75% efficient, which adds enough energy to push the 
 
 ## Comparison with R-134a
 
-| Quantity | R-134a | R-1234yf | Change |
-|---|---:|---:|---:|
-| Evaporator pressure, P<sub>1</sub> (bar) | 3.626 | 3.731 | +2.9% |
-| Condenser pressure, P<sub>2</sub> (bar) | 13.189 | 13.023 | −1.3% |
-| Pressure ratio | 3.64 | 3.49 | −4.1% |
-| Refrigeration effect, q<sub>e</sub> (kJ/kg) | 129.20 | 96.67 | −25.2% |
-| Mass flow rate (kg/s) | 0.05031 | 0.06724 | **+33.6%** |
-| Compressor power (kW) | 1.79 | 1.98 | +10.5% |
-| Cooling COP | 3.63 | 3.29 | **−9.5%** |
-| Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% |
-| Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | **+14.6%** |
+<img src="{{ '/assets/AC-Conversion/part-d-table.png' | relative_url }}" alt="Hand-written comparison table of R-134a and R-1234yf results">
 
 The pressures barely move, so this is not a pressure problem, it's a flow problem. Each kilogram of R-1234yf absorbs 25% less heat in the evaporator, so the system has to circulate a third more refrigerant to deliver the same 6.50 kW.
 
@@ -73,12 +63,6 @@ Since the compressor's volume flow is V̇<sub>1</sub> = η<sub>v</sub>V<sub>d</s
 ## What Has to Change
 
 <img src="{{ '/assets/AC-Conversion/discussion.png' | relative_url }}" alt="Hand-written discussion of the required changes">
-
-- **Compressor:** about 15% more displacement (or speed), and a drive that can supply 1.98 kW instead of 1.79 kW. The original compressor would only move about 87% of the refrigerant needed.
-- **Expansion valve:** more flow capacity, to pass 33.6% more refrigerant across a slightly smaller pressure drop.
-- **Condenser, hoses and lines:** can stay. Heat rejection only goes up 2.3%, and pressures change by less than 3%.
-
-The cost of the conversion is efficiency: the car spends about 10% more compressor power for the same cabin cooling.
 
 If I took this further, I would:
 
