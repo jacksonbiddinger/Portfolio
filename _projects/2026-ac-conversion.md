@@ -63,8 +63,3 @@ Since the compressor's volume flow is V̇<sub>1</sub> = η<sub>v</sub>V<sub>d</s
 ## What Has to Change
 
 <img src="{{ '/assets/AC-Conversion/discussion.png' | relative_url }}" alt="Hand-written discussion of the required changes">
-
-If I took this further, I would:
-
-1. Let the condensing temperature float with the outside air and condenser size, instead of holding it at 50 °C.
-2. Add a suction-line heat exchanger, which many R-1234yf systems use to win back some of the lost COP, and see how much it recovers.
