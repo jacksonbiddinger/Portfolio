@@ -22,8 +22,6 @@ The project roughly consisted of:
 3. Calculating the performance of the new system.
 4. Comparing it with the original R-134a system, and deciding what hardware has to change.
 
-Note: the boards on this page are my own work. I used Claude AI to help check my calculations.
-
 ## The Setup
 
 The system is a standard vapor-compression cycle: the compressor squeezes the refrigerant (1 → 2), the condenser rejects heat to the outside air (2 → 3), the expansion valve drops the pressure (3 → 4), and the evaporator absorbs heat from the cabin (4 → 1).
