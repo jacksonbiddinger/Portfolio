@@ -20,12 +20,14 @@ The project roughly consisted of:
 3. Verifying that the structure meets the required factor of safety. 
 4. Minimizing the total weight of the structure while satisfying all design requirements.
 
-Note: the hand sketches and the member force calculations on this page are my own work. The other diagrams were made with the help of Claude AI.
+Note: the hand sketches and the member force calculations on this page are my own work. I used Claude AI to help with the rest of the analysis and to make the Warren vs. Pratt diagram.
 
 Initial Specifications:
 <img src="{{ '/assets/truss-design/initial-requirements.png' | relative_url }}" alt="requirements">
 
 As I began studying different truss configurations for this project, I came across two in particular, that seemed especially suited to meet our requirements: the Warren Truss, and the Pratt Truss.
+
+<img src="{{ '/assets/truss-design/warren-vs-pratt.svg' | relative_url }}" alt="Warren truss and Pratt truss side by side">
 
 The lightest working choice seemed to be a Pratt deck truss, properly bracing the upper chord which defends against buckling, and also providing a better view of the gorge from both sides, as an added bonus. We also don't have to worry about clearance below the deck, since the bridge spans a gorge. When I looked at the Warren truss configuration, it ended up heavier because of the long compression members, and a Pratt through truss didn't hold the top chord well enough to avoid buckling.
 
@@ -44,10 +46,6 @@ Next, calculating member forces using the method of joints and symmetry:
 
 <img src="{{ '/assets/truss-design/member-forces-work.jpeg' | relative_url }}" alt="My hand calculations of the member forces by the method of joints">
 
-Here are all of the member forces together (the right half mirrors the left):
-
-<img src="{{ '/assets/truss-design/member-forces.svg' | relative_url }}" alt="Member force diagram, compression in red and tension in blue">
-
 This allows us to calculate the required size of each member, and then select the material and cross-section.
 
 I chose aluminium 6061-T6, because it is about a third of the density of steel and doesn't need painting. Its lower stiffness is fine because the deflection still passes. I used circular hollow sections, since a tube has the same I about every axis, so it buckles the same in every direction.
@@ -56,8 +54,6 @@ For compression members I rearranged Euler's formula (pinned ends, so K = 1) to 
 
 I<sub>req</sub> = FoS · F · L² / (π²E) &nbsp;&nbsp;&nbsp; A<sub>req</sub> = FoS · F / σ<sub>y</sub>
 
-<img src="{{ '/assets/truss-design/sections.svg' | relative_url }}" alt="Cross-sections of the three tube sizes">
-
 | Group | Demand | Requirement | Section | Check |
 |---|---|---|---|---|
 | Top chord | 11.25 kN C, L = 2 m | I ≥ 130×10³ mm⁴ | CHS 60×2 (I = 153×10³ mm⁴) | P<sub>cr</sub> = 26.5 kN, FoS 2.36 ✓ |
@@ -65,8 +61,6 @@ I<sub>req</sub> = FoS · F · L² / (π²E) &nbsp;&nbsp;&nbsp; A<sub>req</sub> =
 | Bottom chord + diagonals | 10.0 kN T, L ≤ 2.83 m | A ≥ 83 mm², r ≥ 9.43 mm | CHS 30×2 (A = 176 mm², r = 9.92 mm) | σ = 56.8 MPa, FoS 4.22 ✓ |
 
 For the deflection analysis, I used Claude AI to help me apply the unit-load method: put a 1 kN load at midspan (T3), solve the truss again for the force n in each member, and sum Δ = Σ NnL / (AE):
-
-<img src="{{ '/assets/truss-design/unit-load.svg' | relative_url }}" alt="Unit load of 1 kN at midspan with resulting member forces">
 
 | Member | N (kN) | n | L (m) | NnL | AE (kN) | Δ (mm) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -85,9 +79,7 @@ For the deflection analysis, I used Claude AI to help me apply the unit-load met
 
 That gives 15.3 mm, well under the 25 mm limit.
 
-The two trusses also have to be tied together so the bridge works in 3D. There is a floor beam at every top joint carrying the deck, and a strut at every bottom joint, with diagonals between the struts so the bottom can't rack sideways:
-
-<img src="{{ '/assets/truss-design/bracing.svg' | relative_url }}" alt="End view of the bridge cross-section and plan view of the bottom bracing">
+The two trusses are tied together by a floor beam at every top joint (carrying the deck) and a strut at every bottom joint, with diagonals between the struts so the bottom can't rack sideways.
 
 Finally, we calculate the total structural mass (mass = A × L × ρ) and double check the forces and deflection with the self-weight included:
 
@@ -117,12 +109,9 @@ Going to 3 m deep lowers the chord force to 7.50 kN, but the verticals still car
 
 ## Final Design
 
-<img src="{{ '/assets/truss-design/final-design.svg' | relative_url }}" alt="Final truss design with member sizes and forces">
-
-A 12 m Pratt deck truss bridge, 2 m deep with six 2 m panels, made from 6061-T6 aluminium tubes. It weighs 115.6 kg in total, has a minimum FoS of 2.27 and deflects 15.9 mm.
+A 12 m Pratt deck truss bridge, 2 m deep with six 2 m panels, made from 6061-T6 aluminium tubes (same geometry as my first sketch): CHS 60×2 top chords, CHS 50×2 verticals, and CHS 30×2 bottom chords and diagonals. It weighs 115.6 kg in total, has a minimum FoS of 2.27 and deflects 15.9 mm.
 
 If I took this further, I would:
 
-1. Make sure the deck is bolted down well enough to act as a shear diaphragm, since it is what braces the top chords. Otherwise, add X-bracing at deck level (about 8 kg more).
+1. Make sure the deck is bolted down well enough to brace the top chords, or add X-bracing at deck level.
 2. Add counter-diagonals in the two middle panels. If people crowd onto only one half, the middle diagonals can go into compression, and a CHS 30×2 buckles at only 3.7 kN.
-3. Check footfall vibration against the 1.5–2.5 Hz walking range, and isolate steel bolts from the aluminium so they don't corrode.
