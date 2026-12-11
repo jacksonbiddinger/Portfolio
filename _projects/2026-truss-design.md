@@ -3,10 +3,10 @@ layout: project
 title: Bridge Truss Design
 description: Simple Truss Design Project
 technologies:
-  - Autodesk Fusion
+  - None
 featured: false   # change to true to always show this project on your home page
-image: /assets/truss-design-images/truss-image.jpg
-imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
+image: <img src="{{ '/assets/truss-design/truss-image.png' | relative_url }}" alt="Bridge Truss Photo">
+imagealt: Photo of Bridge Truss
 ---
 
 
