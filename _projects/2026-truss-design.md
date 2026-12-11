@@ -20,7 +20,7 @@ The project roughly consisted of:
 3. Verifying that the structure meets the required factor of safety. 
 4. Minimizing the total weight of the structure while satisfying all design requirements.
 
-*Note: the hand sketches and the member force calculations on this page are my own work. The other diagrams were made with the help of Claude AI.*
+Note: the hand sketches and the member force calculations on this page are my own work. The other diagrams were made with the help of Claude AI.
 
 Initial Specifications:
 <img src="{{ '/assets/truss-design/initial-requirements.png' | relative_url }}" alt="requirements">
@@ -28,16 +28,6 @@ Initial Specifications:
 As I began studying different truss configurations for this project, I came across two in particular, that seemed especially suited to meet our requirements: the Warren Truss, and the Pratt Truss.
 
 The lightest working choice seemed to be a Pratt deck truss, properly bracing the upper chord which defends against buckling, and also providing a better view of the gorge from both sides, as an added bonus. We also don't have to worry about clearance below the deck, since the bridge spans a gorge. When I looked at the Warren truss configuration, it ended up heavier because of the long compression members, and a Pratt through truss didn't hold the top chord well enough to avoid buckling.
-
-<img src="{{ '/assets/truss-design/configurations.svg' | relative_url }}" alt="Three candidate trusses: Warren deck, Pratt through and Pratt deck">
-
-The end views below show the problem with the through truss. Its top chord is in compression, and nothing crosses the 2 m gap to hold it sideways, so it can buckle out of plane over the full 12 m:
-
-P<sub>cr</sub> = π²EI / L² = π²(70×10³)(247×10³) / (12 000)² = 1.19 kN, which is far below the 11.25 kN it has to carry (FoS = 0.11).
-
-In the deck truss, the deck is bolted directly to the compression chord and braces it. The bottom chord is just as unbraced, but it is in tension, so it can't buckle.
-
-<img src="{{ '/assets/truss-design/end-views.svg' | relative_url }}" alt="End views of the through truss and deck truss">
 
 Here is the first sketch, with joints labeled, for convenience:
 <img src="{{ '/assets/truss-design/sketch-1.jpeg' | relative_url }}" alt="sketch 1">
@@ -50,7 +40,7 @@ I then made a simple FBD with the distributed load and end reactions (no weight 
 
 This is statically determinate, which makes it especially easy to work on!
 
-Next, calculating member forces using the method of joints and symmetry. I assumed every member was in tension (arrows pointing away from the joint), so a negative answer means compression:
+Next, calculating member forces using the method of joints and symmetry:
 
 <img src="{{ '/assets/truss-design/member-forces-work.jpeg' | relative_url }}" alt="My hand calculations of the member forces by the method of joints">
 
@@ -60,9 +50,9 @@ Here are all of the member forces together (the right half mirrors the left):
 
 This allows us to calculate the required size of each member, and then select the material and cross-section.
 
-I chose aluminium 6061-T6 (E = 70 GPa, σ<sub>y</sub> = 240 MPa, ρ = 2700 kg/m³) because it is about a third of the density of steel and doesn't need painting. Its lower stiffness is fine because the deflection still passes. I used circular hollow sections (CHS), since a tube has the same I about every axis, so it buckles the same in every direction.
+I chose aluminium 6061-T6, because it is about a third of the density of steel and doesn't need painting. Its lower stiffness is fine because the deflection still passes. I used circular hollow sections, since a tube has the same I about every axis, so it buckles the same in every direction.
 
-For compression members I rearranged Euler's formula (pinned ends, K = 1) to get the minimum I. For tension members I sized by yield, and kept L/r ≤ 300 so they aren't floppy:
+For compression members I rearranged Euler's formula (pinned ends, so K = 1) to get the minimum I. For tension members I sized by yield, and kept L/r ≤ 300 so they aren't floppy:
 
 I<sub>req</sub> = FoS · F · L² / (π²E) &nbsp;&nbsp;&nbsp; A<sub>req</sub> = FoS · F / σ<sub>y</sub>
 
