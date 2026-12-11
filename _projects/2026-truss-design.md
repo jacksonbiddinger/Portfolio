@@ -5,7 +5,7 @@ description: Simple Truss Design Project
 technologies:
   - None
 featured: false   # change to true to always show this project on your home page
-image: <img src="{{ '/assets/truss-design/truss-image.png' | relative_url }}" alt="Bridge Truss Photo">
+image: <img src="{{ '/assets/truss-design/truss-image.jpg' | relative_url }}" alt="Bridge Truss Photo">
 imagealt: Photo of Bridge Truss
 ---
 
